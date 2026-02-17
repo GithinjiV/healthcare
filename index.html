@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tranquil Health — Compassionate Care, Closer to Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+</head>
+<body data-controller="navigation services booking mobile-menu">
+  <div class="grain"></div>
+
+  <header class="header" data-navigation-target="header">
+    <nav class="nav">
+      <a href="#" class="logo">
+        <span class="logo-wordmark">Tranquil</span>
+        <span class="logo-dot"></span>
+        <span class="logo-health">Health</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <div class="nav-dropdown" data-action="mouseenter->services#open mouseleave->services#close">
+          <button class="nav-dropdown-trigger" data-action="click->services#toggle" data-services-target="trigger" aria-expanded="false" aria-haspopup="true">
+            Services
+            <svg viewBox="0 0 12 12" width="10" height="10"><polyline points="3,4.5 6,7.5 9,4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="dropdown-panel" data-services-target="panel">
+            <div class="dropdown-sidebar">
+              <h3 class="dropdown-heading">Our Services</h3>
+              <p class="dropdown-tagline">Comprehensive care across the full continuum of need.</p>
+              <a href="#services" class="dropdown-see-all" data-action="click->services#close">
+                <span>View all services</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div class="dropdown-grid">
+              <a href="#residential" class="dropdown-item" data-action="click->services#close">
+                <div class="dropdown-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H4a1 1 0 01-1-1V10.5z"/><path d="M9 22V12h6v10"/></svg>
+                </div>
+                <div>
+                  <span class="dropdown-title">Residential Care</span>
+                  <span class="dropdown-desc">24/7 supervised therapeutic living environment</span>
+                </div>
+              </a>
+              <a href="#home-health" class="dropdown-item" data-action="click->services#close">
+                <div class="dropdown-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+                <div>
+                  <span class="dropdown-title">Home Health</span>
+                  <span class="dropdown-desc">Skilled nursing and therapy in your home</span>
+                </div>
+              </a>
+              <a href="#transportation" class="dropdown-item" data-action="click->services#close">
+                <div class="dropdown-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </div>
+                <div>
+                  <span class="dropdown-title">Medical Transport</span>
+                  <span class="dropdown-desc">Non-emergent patient transportation</span>
+                </div>
+              </a>
+              <a href="#housing" class="dropdown-item" data-action="click->services#close">
+                <div class="dropdown-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8a6 6 0 00-12 0c0 7 6 13 6 13s6-6 6-13z"/><circle cx="12" cy="8" r="2"/></svg>
+                </div>
+                <div>
+                  <span class="dropdown-title">Supportive Housing</span>
+                  <span class="dropdown-desc">Stable housing with wraparound care</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="#process">How It Works</a>
+        <a href="#news">News & Events</a>
+        <a href="#careers">Careers</a>
+        <a href="#booking" class="nav-cta">Book a Consultation</a>
+      </div>
+      <button class="mobile-menu-btn" data-action="click->mobile-menu#toggle" data-mobile-menu-target="toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" data-mobile-menu-target="menu">
+    <div class="mobile-menu-content">
+      <a href="#about" data-action="click->mobile-menu#close">About</a>
+      <a href="#services" data-action="click->mobile-menu#close">Services</a>
+      <a href="#process" data-action="click->mobile-menu#close">How It Works</a>
+      <a href="#news" data-action="click->mobile-menu#close">News & Events</a>
+      <a href="#careers" data-action="click->mobile-menu#close">Careers</a>
+      <a href="#booking" class="mobile-cta" data-action="click->mobile-menu#close">Book a Consultation</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=1600&q=80" alt="" aria-hidden="true">
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Tranquil Health</p>
+          <h1 class="hero-title">
+            <span class="title-line">Care that meets</span>
+            <span class="title-line">you where <em>you are.</em></span>
+          </h1>
+          <p class="hero-subtitle">Residential care, home health, medical transportation, and supportive housing — delivered with the dignity every person deserves.</p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn-primary btn-primary-light">
+              <span>Schedule a Consultation</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#services" class="btn-ghost-light">Explore Services</a>
+          </div>
+        </div>
+        <div class="hero-scroll">
+          <span>Scroll to explore</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement">
+      <div class="statement-inner">
+        <div class="statement-mark">&ldquo;</div>
+        <p class="statement-text">We believe healing starts when barriers fall away. Our practice wraps <em>clinical excellence</em> around the daily realities of the people we serve.</p>
+      </div>
+    </section>
+
+    <section id="about" class="approach">
+      <div class="approach-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Our Approach</h2>
+      </div>
+      <div class="approach-grid">
+        <div class="approach-main">
+          <div class="approach-image">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80" alt="Healthcare professional">
+          </div>
+        </div>
+        <div class="approach-content">
+          <p class="approach-lead">Healthcare should come to you — not the other way around. We bridge the gap between clinical need and human reality.</p>
+          <div class="approach-values">
+            <div class="value">
+              <div class="value-icon">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><path d="M16 10v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="value-text">
+                <h4>Your Pace</h4>
+                <p>Every care plan shaped by the individual — their goals, their timeline, their voice.</p>
+              </div>
+            </div>
+            <div class="value">
+              <div class="value-icon">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 28s10-5 10-12.5V8l-10-4-10 4v7.5C6 23 16 28 16 28z" stroke="currentColor" stroke-width="1.5"/></svg>
+              </div>
+              <div class="value-text">
+                <h4>Barrier-Free</h4>
+                <p>From rides to housing — we remove obstacles standing between you and wellness.</p>
+              </div>
+            </div>
+            <div class="value">
+              <div class="value-icon">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M23 11a5.5 5.5 0 00-7.78 0L14 12.22l-1.22-1.22a5.5 5.5 0 00-7.78 7.78l1.22 1.22L14 28l7.78-7.78 1.22-1.22a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.5"/></svg>
+              </div>
+              <div class="value-text">
+                <h4>Community First</h4>
+                <p>We hire locally, partner locally, and reinvest in the neighborhoods we serve.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="services-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Services</h2>
+        <p class="services-intro">Comprehensive care across the full continuum — from round-the-clock residential support to getting you safely to your next appointment.</p>
+      </div>
+      <div class="services-showcase">
+        <div class="service-row" id="residential">
+          <div class="service-visual">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Residential care facility">
+          </div>
+          <div class="service-details">
+            <span class="service-number">01</span>
+            <h3>Residential Care</h3>
+            <p class="service-lead">24/7 supervised therapeutic living for individuals who need structured support.</p>
+            <p class="service-body">Private and semi-private rooms, on-site nursing, medication management, and life skills programming in a home-like setting designed for recovery and growth.</p>
+            <ul class="service-features">
+              <li>Licensed nursing staff on-site</li>
+              <li>Individualized treatment plans</li>
+              <li>Daily therapeutic activities</li>
+              <li>Nutritional meal programs</li>
+            </ul>
+            <a href="#booking" class="btn-secondary">
+              <span>Book Consultation</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="service-row service-row-reverse" id="home-health">
+          <div class="service-visual">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80" alt="Home health visit">
+          </div>
+          <div class="service-details">
+            <span class="service-number">02</span>
+            <h3>Home Health Services</h3>
+            <p class="service-lead">Skilled clinical care delivered in the comfort of your own home.</p>
+            <p class="service-body">Our licensed professionals provide nursing visits, physical and occupational therapy, wound care, chronic disease management, and post-surgical recovery support.</p>
+            <ul class="service-features">
+              <li>Skilled nursing visits</li>
+              <li>Physical & occupational therapy</li>
+              <li>Chronic disease management</li>
+              <li>Post-discharge follow-up</li>
+            </ul>
+            <a href="#booking" class="btn-secondary">
+              <span>Book Consultation</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="service-row" id="transportation">
+          <div class="service-visual">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80" alt="Medical transportation">
+          </div>
+          <div class="service-details">
+            <span class="service-number">03</span>
+            <h3>Medical Transportation</h3>
+            <p class="service-lead">Safe, reliable non-emergent medical transportation — on time, every time.</p>
+            <p class="service-body">We get patients to healthcare appointments, dialysis, therapy, and other facilities. Wheelchair-accessible vehicles and trained transport attendants available.</p>
+            <ul class="service-features">
+              <li>Door-to-door service</li>
+              <li>Wheelchair accessible vehicles</li>
+              <li>Trained transport attendants</li>
+              <li>Recurring ride scheduling</li>
+            </ul>
+            <a href="#booking" class="btn-secondary">
+              <span>Book Consultation</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="service-row service-row-reverse" id="housing">
+          <div class="service-visual">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80" alt="Supportive housing">
+          </div>
+          <div class="service-details">
+            <span class="service-number">04</span>
+            <h3>Supportive Housing</h3>
+            <p class="service-lead">Stable, affordable housing paired with case management and wraparound services.</p>
+            <p class="service-body">We help individuals transitioning from homelessness, hospitalization, or incarceration find safe housing and thrive independently with ongoing support.</p>
+            <ul class="service-features">
+              <li>Transitional & permanent options</li>
+              <li>On-site case management</li>
+              <li>Life skills development</li>
+              <li>Benefits & employment help</li>
+            </ul>
+            <a href="#booking" class="btn-secondary">
+              <span>Book Consultation</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process">
+      <div class="process-visual">
+        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=1200&q=80" alt="Care journey">
+        <div class="process-overlay">
+          <span class="section-number light">03</span>
+          <h2 class="process-title">Getting Started</h2>
+        </div>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-marker">
+            <span class="step-num">1</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <h4>Reach Out</h4>
+            <p>Call us, fill out our form, or book online. A care coordinator is assigned to your case within 24 hours.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">
+            <span class="step-num">2</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <h4>Assessment</h4>
+            <p>We complete a comprehensive needs assessment — clinical, social, and environmental — to understand the full picture.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">
+            <span class="step-num">3</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <h4>Care Plan</h4>
+            <p>Your team designs a personalized plan with clear goals, timelines, and measurable outcomes you help shape.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">
+            <span class="step-num">4</span>
+          </div>
+          <div class="step-content">
+            <h4>Ongoing Support</h4>
+            <p>Services begin and your coordinator checks in regularly. We adjust the plan as your needs evolve.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="news">
+      <div class="news-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">News & Events</h2>
+        <p class="news-intro">Updates from our team, upcoming community events, and resources for patients and families.</p>
+      </div>
+      <div class="news-grid">
+        <a href="#" class="news-card news-card-featured">
+          <div class="news-card-image">
+            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=80" alt="Community health fair">
+          </div>
+          <div class="news-card-body">
+            <span class="news-card-tag">Event</span>
+            <h3>Community Health Fair 2026</h3>
+            <p>Join us March 15th for free health screenings, resource tables, and family activities at the Wellness Boulevard Community Center.</p>
+            <div class="news-card-meta">
+              <span>March 15, 2026</span>
+              <span class="news-card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="news-card">
+          <div class="news-card-image">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Home health expansion">
+          </div>
+          <div class="news-card-body">
+            <span class="news-card-tag">News</span>
+            <h3>Home Health Services Now Available in Three New Counties</h3>
+            <p>We're expanding our home health coverage to reach more families in underserved communities.</p>
+            <div class="news-card-meta">
+              <span>February 4, 2026</span>
+              <span class="news-card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="news-card">
+          <div class="news-card-image">
+            <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=600&q=80" alt="Caregiver workshop">
+          </div>
+          <div class="news-card-body">
+            <span class="news-card-tag">Event</span>
+            <h3>Family Caregiver Workshop Series</h3>
+            <p>A free four-week series for family caregivers covering self-care, resources, and navigating the care system.</p>
+            <div class="news-card-meta">
+              <span>April 2 – 23, 2026</span>
+              <span class="news-card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="careers" class="careers">
+      <div class="careers-bg">
+        <img src="https://images.unsplash.com/photo-1551190822-a9ce113ac100?w=1400&q=80" alt="" aria-hidden="true">
+        <div class="careers-overlay"></div>
+      </div>
+      <div class="careers-inner">
+        <span class="section-number light">05</span>
+        <h2 class="careers-title">Join our team</h2>
+        <p class="careers-subtitle">We're always looking for compassionate people who want to make a difference. Nurses, case managers, drivers, coordinators — there's a place for you here.</p>
+        <a href="#" class="btn-primary btn-primary-light">
+          <span>View Open Positions</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section id="booking" class="booking">
+      <div class="booking-layout">
+        <div class="booking-info">
+          <span class="section-number">06</span>
+          <h2 class="booking-title">Book a<br>consultation</h2>
+          <p class="booking-subtitle">Schedule a free consultation with our care team. We'll discuss your needs and find the right services for you or your loved one.</p>
+          <div class="booking-contact-list">
+            <div class="booking-contact-item">
+              <div class="booking-contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <span class="booking-contact-label">Call us</span>
+                <a href="tel:5552345678" class="booking-contact-value">(555) 234-5678</a>
+              </div>
+            </div>
+            <div class="booking-contact-item">
+              <div class="booking-contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <span class="booking-contact-label">Email</span>
+                <a href="mailto:care@tranquilhealth.com" class="booking-contact-value">care@tranquilhealth.com</a>
+              </div>
+            </div>
+            <div class="booking-contact-item">
+              <div class="booking-contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+              </div>
+              <div>
+                <span class="booking-contact-label">Response time</span>
+                <span class="booking-contact-value">Within 24 hours</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="booking-form-wrapper">
+          <form class="booking-form" data-action="submit->booking#submit" data-booking-target="form">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" required data-booking-target="field" placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" required data-booking-target="field" placeholder="Doe">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required data-booking-target="field" placeholder="jane@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" required data-booking-target="field" placeholder="(555) 000-0000">
+            </div>
+            <div class="form-group form-group-full">
+              <label for="service">Service of interest</label>
+              <select id="service" name="service" required data-booking-target="field">
+                <option value="" disabled selected>Select a service</option>
+                <option value="residential">Residential Care</option>
+                <option value="home-health">Home Health Services</option>
+                <option value="transportation">Medical Transportation</option>
+                <option value="housing">Supportive Housing</option>
+                <option value="multiple">Multiple Services</option>
+                <option value="unsure">Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="form-group form-group-full">
+              <label for="message">Tell us about your situation</label>
+              <textarea id="message" name="message" rows="3" data-booking-target="field" placeholder="Anything you'd like us to know ahead of the call..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-submit" data-booking-target="submitBtn">
+              <span data-booking-target="submitText">Request Consultation</span>
+              <svg class="btn-spinner" data-booking-target="spinner" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="40 60" stroke-linecap="round"/></svg>
+            </button>
+          </form>
+          <div class="form-success" data-booking-target="success">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none"><circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5"/><path d="M15 24l6 6 12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Thank you.</h3>
+            <p>A care coordinator will reach out within 24 hours to schedule your consultation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-wordmark">Tranquil</span>
+          <span class="logo-dot"></span>
+          <span class="logo-health">Health</span>
+        </a>
+        <p>Compassionate care, closer to home.</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-col">
+          <h5>Navigate</h5>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#process">How It Works</a>
+          <a href="#news">News & Events</a>
+          <a href="#careers">Careers</a>
+          <a href="#booking">Book a Consultation</a>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="#residential">Residential Care</a>
+          <a href="#home-health">Home Health</a>
+          <a href="#transportation">Transportation</a>
+          <a href="#housing">Supportive Housing</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a href="tel:5552345678">(555) 234-5678</a>
+          <a href="mailto:care@tranquilhealth.com">care@tranquilhealth.com</a>
+          <span>1200 Wellness Blvd, Suite 300</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Tranquil Health. All rights reserved.</p>
+      <p class="footer-note">In crisis? Call <a href="tel:988">988</a> or visit your nearest emergency room.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/@hotwired/stimulus/dist/stimulus.umd.js"></script>
+  <script src="interactive_controller.js"></script>
+</body>
+</html>
